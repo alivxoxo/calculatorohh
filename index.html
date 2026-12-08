@@ -13,30 +13,36 @@
             padding: 20px;
             background-color: #f5f5f5;
         }
+
         .calculator {
             background: white;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
+
         h1 {
             color: #2c3e50;
             text-align: center;
         }
+
         .selector-group {
             margin-bottom: 20px;
         }
+
         .type-selector {
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
             margin-bottom: 10px;
         }
+
         .location-selector {
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
         }
+
         .type-btn, .location-btn {
             flex: 1;
             padding: 10px;
@@ -46,20 +52,24 @@
             border: 1px solid #bdc3c7;
             min-width: 120px;
         }
+
         .type-btn.active, .location-btn.active {
             background: #3498db;
             color: white;
             border-color: #2980b9;
         }
+
         .input-group {
             margin-bottom: 15px;
         }
+
         label {
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
             color: #34495e;
         }
+
         input, select {
             width: 100%;
             padding: 10px;
@@ -67,6 +77,7 @@
             border-radius: 4px;
             box-sizing: border-box;
         }
+
         button {
             width: 100%;
             padding: 12px;
@@ -79,9 +90,11 @@
             margin-top: 10px;
             transition: background 0.3s;
         }
+
         button:hover {
             background: #27ae60;
         }
+
         .result {
             margin-top: 25px;
             padding: 20px;
@@ -89,30 +102,37 @@
             border-radius: 5px;
             border-left: 4px solid #3498db;
         }
+
         .tab {
             display: none;
         }
+
         .tab.active {
             display: block;
         }
+
         .price-highlight {
             font-size: 24px;
             color: #e74c3c;
             font-weight: bold;
         }
+
         .recommended-price {
             font-size: 24px;
             color: #27ae60;
             font-weight: bold;
         }
+
         .quick-input {
             margin-bottom: 15px;
         }
+
         .dimension-hint {
             font-size: 12px;
             color: #7f8c8d;
             margin-top: 5px;
         }
+
         .additional-panel {
             display: none;
             margin-top: 20px;
@@ -121,6 +141,7 @@
             border-radius: 5px;
             border-left: 4px solid #3498db;
         }
+
         .copy-text {
             margin: 15px 0;
             padding: 10px;
@@ -131,9 +152,11 @@
             position: relative;
             white-space: pre-line;
         }
+
         .copy-text:hover {
             background: #ddf;
         }
+
         .copy-notification {
             position: absolute;
             right: 10px;
@@ -142,56 +165,68 @@
             font-size: 12px;
             display: none;
         }
+
         .add-mattress-btn {
             background: #3498db !important;
             margin-top: 20px;
         }
+
         .reset-btn {
             background: #e74c3c !important;
         }
+
         .mattress-group {
             margin-bottom: 10px;
             padding: 10px;
             background: #f0f8ff;
             border-radius: 5px;
         }
+
         .quantity-input {
             width: 60px !important;
             display: inline-block;
             margin-right: 10px;
         }
+
         .calculation-steps {
             margin-top: 10px;
             font-size: 14px;
             color: #555;
         }
+
         .price-choices {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
             gap: 12px;
             margin-top: 10px;
         }
+
         .price-option {
             border: 1px solid #d6e4ed;
             background: #fff;
             border-radius: 8px;
             padding: 12px;
         }
+
         .price-option h4 {
             margin: 0 0 10px;
             color: #2c3e50;
         }
+
         .price-option p {
             margin: 7px 0;
         }
+
         .price-option .recommended-price {
             font-size: 22px;
         }
+
         .price-note {
             font-size: 13px;
             color: #627283;
             margin: 4px 0 12px;
         }
+
         .grand-total {
             border-top: 1px solid #d6e4ed;
             margin-top: 15px;
@@ -199,12 +234,14 @@
         }
     </style>
 </head>
+
 <body>
     <div class="calculator">
         <h1>Калькулятор матрасов</h1>
 
         <div class="selector-group">
             <h3>Форма матраса:</h3>
+
             <div class="type-selector">
                 <div class="type-btn active" data-type="regular">Обычный</div>
                 <div class="type-btn" data-type="bangs">С челкой</div>
@@ -212,6 +249,7 @@
             </div>
 
             <h3>Расположение:</h3>
+
             <div class="location-selector">
                 <div class="location-btn active" data-location="windowsill">На подоконник</div>
                 <div class="location-btn" data-location="hallway">В прихожую</div>
@@ -221,7 +259,11 @@
         <div class="quick-input">
             <label for="quick-size">Быстрый ввод размеров:</label>
             <input type="text" id="quick-size" placeholder="Например: 140x50x8 или 140*150*45*8">
-            <div class="dimension-hint">Введите размеры через x или * (140x50x8 для обычного, 140x150x45x8 для трапеции)</div>
+
+            <div class="dimension-hint">
+                Введите размеры через x или * (140x50x8 для обычного, 140x150x45x8 для трапеции)
+            </div>
+
             <button id="apply-sizes">Применить размеры</button>
         </div>
 
@@ -230,10 +272,12 @@
                 <label for="length">Длина (см):</label>
                 <input type="number" id="length" value="140">
             </div>
+
             <div class="input-group">
                 <label for="width">Ширина (см):</label>
                 <input type="number" id="width" value="50">
             </div>
+
             <div class="input-group">
                 <label for="height">Высота (см):</label>
                 <input type="number" id="height" value="8">
@@ -245,14 +289,17 @@
                 <label for="top-length">Длина верха (см):</label>
                 <input type="number" id="top-length" value="140">
             </div>
+
             <div class="input-group">
                 <label for="bottom-length">Длина низа (см):</label>
                 <input type="number" id="bottom-length" value="150">
             </div>
+
             <div class="input-group">
                 <label for="depth">Глубина (см):</label>
                 <input type="number" id="depth" value="45">
             </div>
+
             <div class="input-group">
                 <label for="trap-height">Высота (см):</label>
                 <input type="number" id="trap-height" value="8">
@@ -265,8 +312,14 @@
         </div>
 
         <button id="calculate-btn">Рассчитать стоимость</button>
-        <button class="add-mattress-btn" id="add-mattress" style="display: none;">+ Добавить еще матрас</button>
-        <button class="reset-btn" id="reset-calc" style="display: none;">Сбросить все</button>
+
+        <button class="add-mattress-btn" id="add-mattress" style="display: none;">
+            + Добавить еще матрас
+        </button>
+
+        <button class="reset-btn" id="reset-calc" style="display: none;">
+            Сбросить все
+        </button>
 
         <div class="result" id="result">
             Введите параметры и нажмите "Рассчитать"
@@ -303,39 +356,62 @@
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.type-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.type-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+
                     btn.classList.add('active');
 
-                    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.tab').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
 
                     document.getElementById(
-                        btn.dataset.type === 'trapezoid' ? 'trapezoid-tab' : 'regular-tab'
+                        btn.dataset.type === 'trapezoid'
+                            ? 'trapezoid-tab'
+                            : 'regular-tab'
                     ).classList.add('active');
                 });
             });
 
             document.querySelectorAll('.location-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.location-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.location-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+
                     btn.classList.add('active');
                     selectedLocation = btn.dataset.location;
                 });
             });
 
-            document.getElementById('apply-sizes').addEventListener('click', parseQuickInput);
-            document.getElementById('calculate-btn').addEventListener('click', calculate);
-            document.getElementById('add-mattress').addEventListener('click', addMattress);
-            document.getElementById('reset-calc').addEventListener('click', resetCalculator);
-            document.getElementById('price-text-block').addEventListener('click', copyToClipboard);
-            document.getElementById('additional-offers-block').addEventListener('click', copyToClipboard);
+            document.getElementById('apply-sizes')
+                .addEventListener('click', parseQuickInput);
 
-            document.getElementById('quick-size').addEventListener('keydown', e => {
-                if (e.key === 'Enter') parseQuickInput();
-            });
+            document.getElementById('calculate-btn')
+                .addEventListener('click', calculate);
+
+            document.getElementById('add-mattress')
+                .addEventListener('click', addMattress);
+
+            document.getElementById('reset-calc')
+                .addEventListener('click', resetCalculator);
+
+            document.getElementById('price-text-block')
+                .addEventListener('click', copyToClipboard);
+
+            document.getElementById('additional-offers-block')
+                .addEventListener('click', copyToClipboard);
+
+            document.getElementById('quick-size')
+                .addEventListener('keydown', e => {
+                    if (e.key === 'Enter') parseQuickInput();
+                });
         });
 
         function parseQuickInput() {
             const input = document.getElementById('quick-size').value.trim();
+
             const normalized = input
                 .replace(/\s+/g, '')
                 .replace(/[*,хХ×X]/g, 'x')
@@ -426,9 +502,9 @@
 
                     // Удваиваем расход, если оборот больше 141 см.
                     fabricMeters = (
-                        girth <= 141 ?
-                        length + 2 :
-                        2 * (length + 2)
+                        girth <= 141
+                            ? length + 2
+                            : 2 * (length + 2)
                     ) / 100;
 
                 } else {
@@ -445,9 +521,9 @@
                     const girth = 2 * depth + 2 * height + 1;
 
                     fabricMeters = (
-                        girth <= 141 ?
-                        length + 2 :
-                        2 * (length + 2)
+                        girth <= 141
+                            ? length + 2
+                            : 2 * (length + 2)
                     ) / 100;
                 }
             } catch (error) {
@@ -543,10 +619,16 @@
         function priceOption(title, price, count) {
             return `<div class="price-option">
                 <h4>${title}</h4>
+
                 <p>Себестоимость: ${formatMoney(price.realCost * count)}</p>
+
                 <p>После умножения (×${PRICE_MULTIPLIER}): ${formatMoney(price.totalCost * count)}</p>
+
                 <p>Рекомендуемая цена:</p>
-                <div class="recommended-price">${formatMoney(price.recommended * count)}</div>
+
+                <div class="recommended-price">
+                    ${formatMoney(price.recommended * count)}
+                </div>
             </div>`;
         }
 
@@ -565,14 +647,22 @@
                     m.location === 'hallway' ? 'в прихожую' : 'на подоконник';
 
                 html += `<div class="mattress-group">
+
                     <p><strong>Тип матраса:</strong> ${typeName} (${locationName})</p>
+
                     <p><strong>Размер:</strong> ${m.key.replace(/x/g, '×')} см</p>
+
                     ${m.count > 1 ? `<p><strong>Количество:</strong> ${m.count} шт.</p>` : ''}
-                    <p class="price-note">Расход ткани: ${m.fabricMeters.toLocaleString('ru-RU')} пог. м</p>
+
+                    <p class="price-note">
+                        Расход ткани: ${m.fabricMeters.toLocaleString('ru-RU')} пог. м
+                    </p>
+
                     <div class="price-choices">
                         ${priceOption('В стандартной ткани', m.standard, m.count)}
                         ${priceOption('В премиум ткани', m.premium, m.count)}
                     </div>
+
                 </div>`;
             });
 
@@ -584,13 +674,21 @@
                     );
 
                 html += `<div class="grand-total">
+
                     <strong>Итого (если все матрасы в одной категории ткани):</strong>
+
                     <p>В стандартной ткани:
-                        <span class="recommended-price">${formatMoney(total('standard'))}</span>
+                        <span class="recommended-price">
+                            ${formatMoney(total('standard'))}
+                        </span>
                     </p>
+
                     <p>В премиум ткани:
-                        <span class="recommended-price">${formatMoney(total('premium'))}</span>
+                        <span class="recommended-price">
+                            ${formatMoney(total('premium'))}
+                        </span>
                     </p>
+
                 </div>`;
             }
 
@@ -636,18 +734,67 @@
                 priceText += '\n';
             });
 
-            document.getElementById('price-text').textContent = priceText.trimEnd();
+            document.getElementById('price-text').textContent =
+                priceText.trimEnd();
+
+
+            // ==========================================
+            // АВТОМАТИЧЕСКИЙ РАСЧЕТ ДОПОЛНИТЕЛЬНЫХ УСЛУГ
+            // ==========================================
+
+            // Суммарная длина всех матрасов с учетом количества.
+            // Для трапеции используется большая из двух длин.
+
+            const totalLength = groups.reduce(
+                (sum, m) => sum + m.length * m.count,
+                0
+            );
+
+            // Общее количество матрасов.
+
+            const totalQuantity = groups.reduce(
+                (sum, m) => sum + m.count,
+                0
+            );
+
+            // Множитель по суммарной длине:
+            // До 140 см — x1
+            // От 140 до 240 см — x2
+            // От 240 до 340 см — x3
+            // От 340 до 440 см — x4
+            // И так далее.
+            // Верхняя граница каждого интервала не включается.
+            // Минимальный множитель — 1.
+
+            const lengthMultiplier = Math.max(
+                1,
+                Math.floor((totalLength + 60) / 100)
+            );
+
+            // Эффект облака — 1490 руб. по длине.
+
+            const cloudPrice = 1490 * lengthMultiplier;
+
+            // Антискользящее полотно — 990 руб. по длине.
+
+            const antiSlipPrice = 990 * lengthMultiplier;
+
+            // Самоклеящаяся лента-липучка —
+            // 1490 руб. за каждый матрас.
+
+            const velcroPrice = 1490 * totalQuantity;
+
+
+            // Формирование текста дополнительных предложений.
 
             const offersText = [
                 'Дополнительное предложение:',
                 '',
-                '☁️Эффект облака для матраса: 1490 руб. (Стоимость указана для изделий до 1 метра в длину)',
-                '',
-                '🧶Кант в цвет изделия/другого цвета: 2490 руб. (Стоимость указана для изделий до 1 метра в длину)',
+                `☁️Эффект облака для матраса: ${cloudPrice} руб.`,
                 '',
                 '📌Антискользящее покрытие на выбор:',
-                '- Самоклеящаяся лента-липучка: 1490 руб.',
-                '- Антискользящее полотно: 990 руб. (Стоимость указана для изделий до 1 метра в длину)',
+                `- Самоклеящаяся лента-липучка: ${velcroPrice} руб.`,
+                `- Антискользящее полотно: ${antiSlipPrice} руб.`,
                 '',
                 '*Все подушки сможем сделать по Вашим размерам',
                 'Стоимость (стандарт ткань/премиум ткань)',
@@ -659,7 +806,8 @@
                 '🤝Гарантия 1 год!'
             ].join('\n');
 
-            document.getElementById('additional-offers').textContent = offersText;
+            document.getElementById('additional-offers').textContent =
+                offersText;
         }
 
         function addMattress() {
@@ -693,6 +841,7 @@
             });
 
             document.querySelector('.type-btn[data-type="regular"]').click();
+
             document.querySelector('.location-btn[data-location="windowsill"]').click();
 
             document.getElementById('result').textContent =
@@ -719,6 +868,7 @@
                 setTimeout(() => {
                     notification.style.display = 'none';
                 }, 2000);
+
             }).catch(() => {
                 alert('Не удалось скопировать текст автоматически. Выделите текст и скопируйте вручную.');
             });

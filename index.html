@@ -249,6 +249,7 @@
             <h3>Форма матраса:</h3>
 
             <div class="type-selector">
+
                 <div class="type-btn active" data-type="regular">
                     Классический
                 </div>
@@ -260,6 +261,7 @@
                 <div class="type-btn" data-type="trapezoid">
                     Трапеция
                 </div>
+
             </div>
 
             <h3>Расположение:</h3>
@@ -419,8 +421,6 @@
         // НАСТРОЙКИ СТОИМОСТИ
         // ==========================================
 
-        // Стоимость ткани за погонный метр.
-
         const FABRIC_RATES = {
             standard: 300,
             premium: 650,
@@ -438,8 +438,6 @@
         // Доплата к себестоимости искусственного меха.
 
         const FUR_SURCHARGE = 500;
-
-        // Категории ткани.
 
         const FABRIC_OPTIONS = [
             {
@@ -770,7 +768,6 @@
 
             }
 
-
             // Округление расхода ткани вверх до 0,5 метра.
 
             fabricMeters =
@@ -799,7 +796,6 @@
 
             }
 
-
             // Доплата за трапецию.
 
             if (type === 'trapezoid') {
@@ -807,7 +803,6 @@
                 sewingCost += 250;
 
             }
-
 
             // Доплата за матрас с челкой:
             // 250 рублей + 100 рублей
@@ -1210,12 +1205,14 @@
 
                 });
 
-                return `${header}\n\n${lines.join('\n')}`;
+                // Шапка с автоматическим указанием высоты.
+
+                return `☁️Матрас ${m.height} см в высоту:\n\n${header}\n\n${lines.join('\n')}`;
 
             }).join('\n\n');
 
             document.getElementById('price-text').textContent =
-                priceText;
+                '✍️ЦЕНА:\n' + priceText;
 
 
             // ==========================================

@@ -154,11 +154,6 @@
             display: none;
         }
 
-        .add-mattress-btn {
-            background: #3498db !important;
-            margin-top: 20px;
-        }
-
         .reset-btn {
             background: #e74c3c !important;
         }
@@ -431,14 +426,6 @@
     </button>
 
     <button
-        class="add-mattress-btn"
-        id="add-mattress"
-        style="display: none;"
-    >
-        + Добавить еще матрас
-    </button>
-
-    <button
         class="reset-btn"
         id="reset-calc"
         style="display: none;"
@@ -596,17 +583,16 @@
         document.getElementById('calculate-btn')
             .addEventListener('click', calculate);
 
-        document.getElementById('add-mattress')
-            .addEventListener('click', addMattress);
-
         document.getElementById('reset-calc')
             .addEventListener('click', resetCalculator);
 
         document.getElementById('pillow-toggle')
             .addEventListener('click', () => {
+
                 setPillowPanel(
                     document.getElementById('pillow-panel').hidden
                 );
+
             });
 
         document.getElementById('price-text-block')
@@ -617,9 +603,11 @@
 
         document.getElementById('quick-size')
             .addEventListener('keydown', e => {
+
                 if (e.key === 'Enter') {
                     parseQuickInput();
                 }
+
             });
 
     });
@@ -682,8 +670,6 @@
             });
 
         } else {
-
-            // Сохраняем выбранную трапецию с челкой.
 
             if (activeType !== 'trapezoid-bangs') {
 
@@ -910,7 +896,6 @@
 
             pillow = readPillow();
 
-
             // Классический матрас или матрас с челкой.
 
             if (!isTrapezoid(type)) {
@@ -946,8 +931,6 @@
                 depth = readPositiveNumber('depth');
                 height = readPositiveNumber('trap-height');
 
-                // Используем большую длину трапеции.
-
                 length = Math.max(topLength, bottomLength);
 
                 const foamVolume =
@@ -955,9 +938,6 @@
 
                 foamCost =
                     foamVolume * 25 * 550;
-
-                // Для трапеции с челкой добавляем
-                // 59 см к обороту ткани.
 
                 const girth =
                     2 * depth +
@@ -1008,8 +988,7 @@
 
         }
 
-        // Доплата 250 рублей за любую трапецию,
-        // включая трапецию с челкой.
+        // Доплата 250 рублей за трапецию.
 
         if (isTrapezoid(type)) {
 
@@ -1084,6 +1063,8 @@
             fabricMeters,
             ...prices
         });
+
+        // Подушки сохраняются отдельно от матрасов.
 
         if (pillow) {
 
@@ -1294,7 +1275,51 @@
 
 
         // ==========================================
-        // РЕЗУЛЬТАТЫ ПО ПОДУШКАМ
+        // ИТОГО ТОЛЬКО ПО МАТРАСАМ
+        // ==========================================
+
+        if (
+            mattresses.length > 1 ||
+            mattresses[0].count > 1
+        ) {
+
+            const total = palette =>
+                mattresses.reduce(
+                    (sum, m) =>
+                        sum +
+                        m[palette].recommended * m.count,
+                    0
+                );
+
+            html += `
+
+                <div class="grand-total">
+
+                    <strong>
+                        Итого по матрасам (в одной категории ткани):
+                    </strong>
+
+                    ${FABRIC_OPTIONS.map(option => `
+
+                        <p>
+                            ${option.title}:
+
+                            <span class="recommended-price">
+                                ${formatMoney(total(option.key))}
+                            </span>
+                        </p>
+
+                    `).join('')}
+
+                </div>
+
+            `;
+
+        }
+
+
+        // ==========================================
+        // ОТДЕЛЬНЫЙ РАСЧЕТ ПОДУШЕК
         // ==========================================
 
         const pillowGroups = groupPillows();
@@ -1358,60 +1383,9 @@
 
         }
 
-
-        // ==========================================
-        // ОБЩАЯ СТОИМОСТЬ ЗАКАЗА
-        // ==========================================
-
-        if (
-            mattresses.length > 1 ||
-            mattresses[0].count > 1 ||
-            pillows.length > 0
-        ) {
-
-            const total = palette =>
-                [...mattresses, ...pillows].reduce(
-                    (sum, item) =>
-                        sum +
-                        item[palette].recommended * item.count,
-                    0
-                );
-
-            html += `
-
-                <div class="grand-total">
-
-                    <strong>
-
-                        ${pillows.length
-                            ? 'Итого (матрасы и подушки в одной категории ткани):'
-                            : 'Итого (если все матрасы в одной категории ткани):'
-                        }
-
-                    </strong>
-
-                    ${FABRIC_OPTIONS.map(option => `
-
-                        <p>
-                            ${option.title}:
-
-                            <span class="recommended-price">
-                                ${formatMoney(total(option.key))}
-                            </span>
-                        </p>
-
-                    `).join('')}
-
-                </div>
-
-            `;
-
-        }
+        // Матрасы и подушки не суммируются.
 
         resultDiv.innerHTML = html;
-
-        document.getElementById('add-mattress')
-            .style.display = 'block';
 
         document.getElementById('reset-calc')
             .style.display = 'block';
@@ -1462,7 +1436,9 @@
         }).join('\n\n');
 
 
-        // Текст с ценами подушек.
+        // ==========================================
+        // ОТДЕЛЬНЫЙ ТЕКСТ С ЦЕНАМИ ПОДУШЕК
+        // ==========================================
 
         const pillowText = groupPillows().map(p => {
 
@@ -1493,29 +1469,17 @@
         }).join('\n\n');
 
 
+        // Формируем текст без общей суммы
+        // матрасов и подушек.
+
         let fullPriceText =
             '✍️ЦЕНА:\n' + priceText;
 
         if (pillowText) {
 
-            const totals = FABRIC_OPTIONS.map(option => {
-
-                const total = [...mattresses, ...pillows].reduce(
-                    (sum, item) =>
-                        sum +
-                        item[option.key].recommended * item.count,
-                    0
-                );
-
-                return `${option.title}: ${formatMoney(total)}`;
-
-            });
-
             fullPriceText +=
                 '\n\n🛋️Подушки:\n\n' +
-                pillowText +
-                '\n\nИтого (матрасы и подушки в одной категории ткани):\n' +
-                totals.join('\n');
+                pillowText;
 
         }
 
@@ -1598,31 +1562,6 @@
 
 
     // ==========================================
-    // ДОБАВЛЕНИЕ ЕЩЕ ОДНОГО МАТРАСА
-    // ==========================================
-
-    function addMattress() {
-
-        document.getElementById('quantity').value = 1;
-
-        document.getElementById('pillow-quantity').value = 1;
-
-        setPillowPanel(false);
-
-        const activeType = document
-            .querySelector('.type-btn.active')
-            .dataset.type;
-
-        document.getElementById(
-            isTrapezoid(activeType)
-                ? 'top-length'
-                : 'length'
-        ).focus();
-
-    }
-
-
-    // ==========================================
     // ПОЛНЫЙ СБРОС КАЛЬКУЛЯТОРА
     // ==========================================
 
@@ -1672,7 +1611,6 @@
 
         [
             'additional-panel',
-            'add-mattress',
             'reset-calc'
         ].forEach(id => {
             document.getElementById(id).style.display = 'none';

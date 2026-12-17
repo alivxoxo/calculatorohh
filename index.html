@@ -458,7 +458,7 @@
 <script>
 
     // ==========================================
-    // НАСТРОЙКИ СТОИМОСТИ
+    // НАСТРОЙКИ СТОИМОСТИ МАТРАСОВ
     // ==========================================
 
     const FABRIC_RATES = {
@@ -498,7 +498,10 @@
     // ==========================================
 
     const PILLOW_SEWING_COST = 500;
-    const PILLOW_PRICE_MULTIPLIER = 3;
+
+    // Множитель для всех видов подушек — 2,5.
+
+    const PILLOW_PRICE_MULTIPLIER = 2.5;
 
     const FILLER_PRICE_PER_KG = 206;
     const PILLOW_BASE_VOLUME = 16000;
@@ -784,11 +787,16 @@
 
             PILLOW_FABRIC_OPTIONS.map(option => {
 
+                // Ткань + пошив + синтешар +
+                // доплата 500 рублей за мех.
+
                 const realCost =
                     fabricMeters * FABRIC_RATES[option.key] +
                     PILLOW_SEWING_COST +
                     fillerCost +
                     option.surcharge;
+
+                // Все подушки умножаем на 2,5.
 
                 const totalCost =
                     realCost * option.multiplier;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Калькулятор матрасов</title>
+    <title>Калькулятор матрасов и подушек</title>
 
     <style>
         body {
@@ -11,7 +11,7 @@
             max-width: 600px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f5f5f5;
+            background: #f5f5f5;
         }
 
         .calculator {
@@ -30,17 +30,11 @@
             margin-bottom: 20px;
         }
 
-        .type-selector {
+        .type-selector, .location-selector {
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
             margin-bottom: 10px;
-        }
-
-        .location-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
         }
 
         .type-btn, .location-btn {
@@ -109,12 +103,6 @@
 
         .tab.active {
             display: block;
-        }
-
-        .price-highlight {
-            font-size: 24px;
-            color: #e74c3c;
-            font-weight: bold;
         }
 
         .recommended-price {
@@ -188,12 +176,6 @@
             margin-right: 10px;
         }
 
-        .calculation-steps {
-            margin-top: 10px;
-            font-size: 14px;
-            color: #555;
-        }
-
         .price-choices {
             display: grid;
             grid-template-columns: repeat(
@@ -235,771 +217,1072 @@
             margin-top: 15px;
             padding-top: 12px;
         }
+
+        .pillow-toggle {
+            background: #3498db;
+            margin: 0 0 10px;
+        }
+
+        .pillow-toggle:hover {
+            background: #2980b9;
+        }
+
+        .pillow-panel {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f0f8ff;
+            border: 1px solid #d6e4ed;
+            border-radius: 6px;
+        }
+
+        .pillow-panel h3 {
+            margin-top: 0;
+        }
+
+        .pillow-panel .input-group:last-child {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 
 <body>
 
-    <div class="calculator">
+<div class="calculator">
 
-        <h1>Калькулятор матрасов</h1>
+    <h1>Калькулятор матрасов и подушек</h1>
 
-        <div class="selector-group">
+    <div class="selector-group">
 
-            <h3>Форма матраса:</h3>
+        <h3>Форма матраса:</h3>
 
-            <div class="type-selector">
+        <div class="type-selector">
 
-                <div class="type-btn active" data-type="regular">
-                    Классический
-                </div>
-
-                <div class="type-btn" data-type="bangs">
-                    С челкой
-                </div>
-
-                <div class="type-btn" data-type="trapezoid">
-                    Трапеция
-                </div>
-
+            <div class="type-btn active" data-type="regular">
+                Классический
             </div>
 
-            <h3>Расположение:</h3>
+            <div class="type-btn" data-type="bangs">
+                С челкой
+            </div>
 
-            <div class="location-selector">
+            <div class="type-btn" data-type="trapezoid">
+                Трапеция
+            </div>
 
-                <div class="location-btn active" data-location="windowsill">
-                    На подоконник
-                </div>
-
-                <div class="location-btn" data-location="hallway">
-                    В прихожую
-                </div>
-
+            <div class="type-btn" data-type="trapezoid-bangs">
+                Трапеция с челкой
             </div>
 
         </div>
 
-        <div class="quick-input">
+        <h3>Расположение:</h3>
 
-            <label for="quick-size">
-                Быстрый ввод размеров:
-            </label>
+        <div class="location-selector">
 
-            <input
-                type="text"
-                id="quick-size"
-                placeholder="Например: 140x50x8 или 140*150*45*8"
-            >
-
-            <div class="dimension-hint">
-                Введите размеры через x или *
-                (140x50x8 для классического,
-                140x150x45x8 для трапеции)
+            <div class="location-btn active" data-location="windowsill">
+                На подоконник
             </div>
 
-            <button id="apply-sizes">
-                Применить размеры
-            </button>
-
-        </div>
-
-        <div id="regular-tab" class="tab active">
-
-            <div class="input-group">
-                <label for="length">Длина (см):</label>
-                <input type="number" id="length" value="140">
-            </div>
-
-            <div class="input-group">
-                <label for="width">Ширина (см):</label>
-                <input type="number" id="width" value="50">
-            </div>
-
-            <div class="input-group">
-                <label for="height">Высота (см):</label>
-                <input type="number" id="height" value="8">
-            </div>
-
-        </div>
-
-        <div id="trapezoid-tab" class="tab">
-
-            <div class="input-group">
-                <label for="top-length">Длина верха (см):</label>
-                <input type="number" id="top-length" value="140">
-            </div>
-
-            <div class="input-group">
-                <label for="bottom-length">Длина низа (см):</label>
-                <input type="number" id="bottom-length" value="150">
-            </div>
-
-            <div class="input-group">
-                <label for="depth">Глубина (см):</label>
-                <input type="number" id="depth" value="45">
-            </div>
-
-            <div class="input-group">
-                <label for="trap-height">Высота (см):</label>
-                <input type="number" id="trap-height" value="8">
-            </div>
-
-        </div>
-
-        <div class="input-group">
-
-            <label for="quantity">
-                Количество матрасов:
-            </label>
-
-            <input
-                type="number"
-                id="quantity"
-                value="1"
-                min="1"
-                class="quantity-input"
-            >
-
-        </div>
-
-        <button id="calculate-btn">
-            Рассчитать стоимость
-        </button>
-
-        <button
-            class="add-mattress-btn"
-            id="add-mattress"
-            style="display: none;"
-        >
-            + Добавить еще матрас
-        </button>
-
-        <button
-            class="reset-btn"
-            id="reset-calc"
-            style="display: none;"
-        >
-            Сбросить все
-        </button>
-
-        <div class="result" id="result">
-            Введите параметры и нажмите "Рассчитать"
-        </div>
-
-        <div class="additional-panel" id="additional-panel">
-
-            <h3>Тексты для копирования (нажмите на текст):</h3>
-
-            <div class="copy-text" id="price-text-block">
-
-                <div id="price-text"></div>
-
-                <span class="copy-notification">
-                    Скопировано!
-                </span>
-
-            </div>
-
-            <div class="copy-text" id="additional-offers-block">
-
-                <div id="additional-offers"></div>
-
-                <span class="copy-notification">
-                    Скопировано!
-                </span>
-
+            <div class="location-btn" data-location="hallway">
+                В прихожую
             </div>
 
         </div>
 
     </div>
 
-    <script>
+    <div class="quick-input">
 
-        // ==========================================
-        // НАСТРОЙКИ СТОИМОСТИ
-        // ==========================================
+        <label for="quick-size">Быстрый ввод размеров:</label>
 
-        const FABRIC_RATES = {
-            standard: 300,
-            premium: 650,
-            fur: 700
-        };
+        <input
+            type="text"
+            id="quick-size"
+            placeholder="Например: 140x50x8 или 140*150*45*8"
+        >
 
-        // Множитель для стандартной и премиум ткани.
+        <div class="dimension-hint">
+            Введите размеры через x или *
+            (140x50x8 для классического,
+            140x150x45x8 для трапеции)
+        </div>
 
-        const PRICE_MULTIPLIER = 3;
+        <button id="apply-sizes">
+            Применить размеры
+        </button>
 
-        // Множитель для искусственного меха.
+    </div>
 
-        const FUR_MULTIPLIER = 4;
+    <!-- КЛАССИЧЕСКИЙ МАТРАС И МАТРАС С ЧЕЛКОЙ -->
 
-        // Доплата к себестоимости искусственного меха.
+    <div id="regular-tab" class="tab active">
 
-        const FUR_SURCHARGE = 500;
+        <div class="input-group">
+            <label for="length">Длина (см):</label>
+            <input type="number" id="length" value="140">
+        </div>
 
-        const FABRIC_OPTIONS = [
-            {
-                key: 'standard',
-                title: 'В стандартной ткани',
-                multiplier: PRICE_MULTIPLIER,
-                surcharge: 0
-            },
-            {
-                key: 'premium',
-                title: 'В премиум ткани',
-                multiplier: PRICE_MULTIPLIER,
-                surcharge: 0
-            },
-            {
-                key: 'fur',
-                title: 'Искусственный Мех',
-                multiplier: FUR_MULTIPLIER,
-                surcharge: FUR_SURCHARGE
-            }
-        ];
+        <div class="input-group">
+            <label for="width">Ширина (см):</label>
+            <input type="number" id="width" value="50">
+        </div>
 
-        const mattresses = [];
+        <div class="input-group">
+            <label for="height">Высота (см):</label>
+            <input type="number" id="height" value="8">
+        </div>
 
-        let selectedLocation = 'windowsill';
+    </div>
+
+    <!-- ТРАПЕЦИЯ И ТРАПЕЦИЯ С ЧЕЛКОЙ -->
+
+    <div id="trapezoid-tab" class="tab">
+
+        <div class="input-group">
+            <label for="top-length">Длина верха (см):</label>
+            <input type="number" id="top-length" value="140">
+        </div>
+
+        <div class="input-group">
+            <label for="bottom-length">Длина низа (см):</label>
+            <input type="number" id="bottom-length" value="150">
+        </div>
+
+        <div class="input-group">
+            <label for="depth">Глубина (см):</label>
+            <input type="number" id="depth" value="45">
+        </div>
+
+        <div class="input-group">
+            <label for="trap-height">Высота (см):</label>
+            <input type="number" id="trap-height" value="8">
+        </div>
+
+    </div>
+
+    <div class="input-group">
+
+        <label for="quantity">Количество матрасов:</label>
+
+        <input
+            type="number"
+            id="quantity"
+            value="1"
+            min="1"
+            class="quantity-input"
+        >
+
+    </div>
+
+    <!-- БЛОК ПОДУШЕК -->
+
+    <button
+        type="button"
+        id="pillow-toggle"
+        class="pillow-toggle"
+        aria-expanded="false"
+        aria-controls="pillow-panel"
+    >
+        + Нужны подушки
+    </button>
+
+    <div class="pillow-panel" id="pillow-panel" hidden>
+
+        <h3>Параметры подушек</h3>
+
+        <div class="input-group">
+            <label for="pillow-length">Длина (см):</label>
+            <input type="number" id="pillow-length" value="40" min="0.01" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="pillow-width">Ширина (см):</label>
+            <input type="number" id="pillow-width" value="40" min="0.01" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="pillow-height">Толщина (см):</label>
+            <input type="number" id="pillow-height" value="10" min="0.01" step="any">
+        </div>
+
+        <div class="input-group">
+
+            <label for="pillow-quantity">Количество подушек:</label>
+
+            <input
+                type="number"
+                id="pillow-quantity"
+                value="1"
+                min="1"
+                step="1"
+                class="quantity-input"
+            >
+
+            <div class="dimension-hint">
+                Общее количество подушек, независимо от количества матрасов.
+            </div>
+
+        </div>
+
+    </div>
+
+    <button id="calculate-btn">
+        Рассчитать стоимость
+    </button>
+
+    <button
+        class="add-mattress-btn"
+        id="add-mattress"
+        style="display: none;"
+    >
+        + Добавить еще матрас
+    </button>
+
+    <button
+        class="reset-btn"
+        id="reset-calc"
+        style="display: none;"
+    >
+        Сбросить все
+    </button>
+
+    <div class="result" id="result">
+        Введите параметры и нажмите "Рассчитать"
+    </div>
+
+    <div class="additional-panel" id="additional-panel">
+
+        <h3>Тексты для копирования (нажмите на текст):</h3>
+
+        <div class="copy-text" id="price-text-block">
+            <div id="price-text"></div>
+            <span class="copy-notification">Скопировано!</span>
+        </div>
+
+        <div class="copy-text" id="additional-offers-block">
+            <div id="additional-offers"></div>
+            <span class="copy-notification">Скопировано!</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // ==========================================
+    // НАСТРОЙКИ СТОИМОСТИ
+    // ==========================================
+
+    const FABRIC_RATES = {
+        standard: 300,
+        premium: 650,
+        fur: 700
+    };
+
+    const PRICE_MULTIPLIER = 3;
+    const FUR_MULTIPLIER = 4;
+    const FUR_SURCHARGE = 500;
+
+    const FABRIC_OPTIONS = [
+        {
+            key: 'standard',
+            title: 'В стандартной ткани',
+            multiplier: PRICE_MULTIPLIER,
+            surcharge: 0
+        },
+        {
+            key: 'premium',
+            title: 'В премиум ткани',
+            multiplier: PRICE_MULTIPLIER,
+            surcharge: 0
+        },
+        {
+            key: 'fur',
+            title: 'Искусственный Мех',
+            multiplier: FUR_MULTIPLIER,
+            surcharge: FUR_SURCHARGE
+        }
+    ];
 
 
-        // ==========================================
-        // ОБРАБОТЧИКИ КНОПОК
-        // ==========================================
+    // ==========================================
+    // НАСТРОЙКИ СТОИМОСТИ ПОДУШЕК
+    // ==========================================
 
-        document.addEventListener('DOMContentLoaded', () => {
+    const PILLOW_SEWING_COST = 500;
+    const PILLOW_PRICE_MULTIPLIER = 3;
 
-            document.querySelectorAll('.type-btn').forEach(btn => {
+    const FILLER_PRICE_PER_KG = 206;
+    const PILLOW_BASE_VOLUME = 16000;
+    const PILLOW_BASE_FILLER = 0.76;
 
-                btn.addEventListener('click', () => {
+    const PILLOW_FABRIC_OPTIONS = FABRIC_OPTIONS.map(option => ({
+        ...option,
+        multiplier: PILLOW_PRICE_MULTIPLIER,
+        surcharge: option.key === 'fur' ? FUR_SURCHARGE : 0
+    }));
 
-                    document.querySelectorAll('.type-btn').forEach(b => {
-                        b.classList.remove('active');
-                    });
+    const mattresses = [];
+    const pillows = [];
 
-                    btn.classList.add('active');
+    let selectedLocation = 'windowsill';
 
-                    document.querySelectorAll('.tab').forEach(tab => {
-                        tab.classList.remove('active');
-                    });
 
-                    document.getElementById(
-                        btn.dataset.type === 'trapezoid'
-                            ? 'trapezoid-tab'
-                            : 'regular-tab'
-                    ).classList.add('active');
+    // ==========================================
+    // ОПРЕДЕЛЕНИЕ ФОРМЫ МАТРАСА
+    // ==========================================
 
+    function isTrapezoid(type) {
+        return type === 'trapezoid' ||
+               type === 'trapezoid-bangs';
+    }
+
+    function hasBangs(type) {
+        return type === 'bangs' ||
+               type === 'trapezoid-bangs';
+    }
+
+
+    // ==========================================
+    // ОБРАБОТЧИКИ КНОПОК
+    // ==========================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        document.querySelectorAll('.type-btn').forEach(btn => {
+
+            btn.addEventListener('click', () => {
+
+                document.querySelectorAll('.type-btn').forEach(b => {
+                    b.classList.remove('active');
                 });
+
+                btn.classList.add('active');
+
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                document.getElementById(
+                    isTrapezoid(btn.dataset.type)
+                        ? 'trapezoid-tab'
+                        : 'regular-tab'
+                ).classList.add('active');
 
             });
-
-            document.querySelectorAll('.location-btn').forEach(btn => {
-
-                btn.addEventListener('click', () => {
-
-                    document.querySelectorAll('.location-btn').forEach(b => {
-                        b.classList.remove('active');
-                    });
-
-                    btn.classList.add('active');
-
-                    selectedLocation = btn.dataset.location;
-
-                });
-
-            });
-
-            document.getElementById('apply-sizes')
-                .addEventListener('click', parseQuickInput);
-
-            document.getElementById('calculate-btn')
-                .addEventListener('click', calculate);
-
-            document.getElementById('add-mattress')
-                .addEventListener('click', addMattress);
-
-            document.getElementById('reset-calc')
-                .addEventListener('click', resetCalculator);
-
-            document.getElementById('price-text-block')
-                .addEventListener('click', copyToClipboard);
-
-            document.getElementById('additional-offers-block')
-                .addEventListener('click', copyToClipboard);
-
-            document.getElementById('quick-size')
-                .addEventListener('keydown', e => {
-
-                    if (e.key === 'Enter') {
-                        parseQuickInput();
-                    }
-
-                });
 
         });
 
+        document.querySelectorAll('.location-btn').forEach(btn => {
 
-        // ==========================================
-        // БЫСТРЫЙ ВВОД РАЗМЕРОВ
-        // ==========================================
+            btn.addEventListener('click', () => {
 
-        function parseQuickInput() {
+                document.querySelectorAll('.location-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
 
-            const input = document
-                .getElementById('quick-size')
-                .value.trim();
+                btn.classList.add('active');
 
-            const normalized = input
-                .replace(/\s+/g, '')
-                .replace(/[*,хХ×X]/g, 'x')
-                .replace(/,/g, '.');
+                selectedLocation = btn.dataset.location;
 
-            const dimensions = normalized.split('x').map(Number);
+            });
 
-            if (
-                ![3, 4].includes(dimensions.length) ||
-                dimensions.some(n => !Number.isFinite(n) || n <= 0)
-            ) {
+        });
 
-                alert(
-                    'Введите положительные размеры в формате: ' +
-                    '140x50x8 (классический) или ' +
-                    '140x150x45x8 (трапеция). ' +
-                    'Можно использовать x, х, * или ×.'
+        document.getElementById('apply-sizes')
+            .addEventListener('click', parseQuickInput);
+
+        document.getElementById('calculate-btn')
+            .addEventListener('click', calculate);
+
+        document.getElementById('add-mattress')
+            .addEventListener('click', addMattress);
+
+        document.getElementById('reset-calc')
+            .addEventListener('click', resetCalculator);
+
+        document.getElementById('pillow-toggle')
+            .addEventListener('click', () => {
+                setPillowPanel(
+                    document.getElementById('pillow-panel').hidden
                 );
+            });
 
-                return;
+        document.getElementById('price-text-block')
+            .addEventListener('click', copyToClipboard);
+
+        document.getElementById('additional-offers-block')
+            .addEventListener('click', copyToClipboard);
+
+        document.getElementById('quick-size')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    parseQuickInput();
+                }
+            });
+
+    });
+
+
+    // ==========================================
+    // БЫСТРЫЙ ВВОД РАЗМЕРОВ
+    // ==========================================
+
+    function parseQuickInput() {
+
+        const input = document
+            .getElementById('quick-size')
+            .value.trim();
+
+        const normalized = input
+            .replace(/\s+/g, '')
+            .replace(/[*,хХ×X]/g, 'x')
+            .replace(/,/g, '.');
+
+        const dimensions = normalized.split('x').map(Number);
+
+        if (
+            ![3, 4].includes(dimensions.length) ||
+            dimensions.some(n => !Number.isFinite(n) || n <= 0)
+        ) {
+
+            alert(
+                'Введите положительные размеры в формате: ' +
+                '140x50x8 (классический) или ' +
+                '140x150x45x8 (трапеция).'
+            );
+
+            return;
+
+        }
+
+        const activeType = document
+            .querySelector('.type-btn.active')
+            .dataset.type;
+
+        if (dimensions.length === 3) {
+
+            if (activeType === 'trapezoid-bangs') {
+
+                document.querySelector(
+                    '.type-btn[data-type="bangs"]'
+                ).click();
+
+            } else if (activeType !== 'bangs') {
+
+                document.querySelector(
+                    '.type-btn[data-type="regular"]'
+                ).click();
 
             }
 
-            if (dimensions.length === 3) {
+            ['length', 'width', 'height'].forEach((id, i) => {
+                document.getElementById(id).value = dimensions[i];
+            });
 
-                if (
-                    document.querySelector('.type-btn.active')
-                        .dataset.type !== 'bangs'
-                ) {
+        } else {
 
-                    document.querySelector(
-                        '.type-btn[data-type="regular"]'
-                    ).click();
+            // Сохраняем выбранную трапецию с челкой.
 
-                }
-
-                ['length', 'width', 'height'].forEach(
-                    (id, i) => {
-                        document.getElementById(id).value = dimensions[i];
-                    }
-                );
-
-            } else {
+            if (activeType !== 'trapezoid-bangs') {
 
                 document.querySelector(
                     '.type-btn[data-type="trapezoid"]'
                 ).click();
 
-                [
-                    'top-length',
-                    'bottom-length',
-                    'depth',
-                    'trap-height'
-                ].forEach(
-                    (id, i) => {
-                        document.getElementById(id).value = dimensions[i];
+            }
+
+            [
+                'top-length',
+                'bottom-length',
+                'depth',
+                'trap-height'
+            ].forEach((id, i) => {
+                document.getElementById(id).value = dimensions[i];
+            });
+
+        }
+
+    }
+
+
+    // ==========================================
+    // КОММЕРЧЕСКОЕ ОКРУГЛЕНИЕ ЦЕНЫ
+    // ==========================================
+
+    function getRecommendedPrice(price) {
+
+        const thousands = Math.floor(price / 1000);
+        const remainder = price % 1000;
+
+        if (remainder < 200) {
+            return thousands * 1000 - 10;
+        }
+
+        if (remainder < 700) {
+            return thousands * 1000 + 490;
+        }
+
+        return thousands * 1000 + 990;
+
+    }
+
+
+    // ==========================================
+    // ПРОВЕРКА РАЗМЕРОВ
+    // ==========================================
+
+    function readPositiveNumber(id) {
+
+        const value = Number(
+            document.getElementById(id).value
+        );
+
+        if (!Number.isFinite(value) || value <= 0) {
+
+            throw new Error(
+                'Все размеры должны быть больше нуля.'
+            );
+
+        }
+
+        return value;
+
+    }
+
+
+    // ==========================================
+    // ОТКРЫТИЕ И ЗАКРЫТИЕ БЛОКА ПОДУШЕК
+    // ==========================================
+
+    function setPillowPanel(active) {
+
+        document.getElementById('pillow-panel').hidden = !active;
+
+        const button = document.getElementById('pillow-toggle');
+
+        button.setAttribute('aria-expanded', String(active));
+
+        button.textContent = active
+            ? '− Убрать подушки из нового расчета'
+            : '+ Нужны подушки';
+
+    }
+
+
+    // ==========================================
+    // РАСЧЕТ СТОИМОСТИ ПОДУШЕК
+    // ==========================================
+
+    function calculatePillowPrice(length, width, height, count) {
+
+        // Расход ткани зависит только от длины.
+        // До 50 см — 0,5 метра.
+        // От 50 до 100 см — 1 метр.
+        // От 100 до 150 см — 1,5 метра.
+
+        const fabricMeters =
+            (Math.floor(length / 50) + 1) * 0.5;
+
+        const volume =
+            length * width * height;
+
+        const fillerKg =
+            (volume / PILLOW_BASE_VOLUME) * PILLOW_BASE_FILLER;
+
+        const fillerCost =
+            fillerKg * FILLER_PRICE_PER_KG;
+
+        const prices = Object.fromEntries(
+
+            PILLOW_FABRIC_OPTIONS.map(option => {
+
+                const realCost =
+                    fabricMeters * FABRIC_RATES[option.key] +
+                    PILLOW_SEWING_COST +
+                    fillerCost +
+                    option.surcharge;
+
+                const totalCost =
+                    realCost * option.multiplier;
+
+                return [
+                    option.key,
+                    {
+                        realCost: Math.round(realCost),
+                        totalCost: Math.round(totalCost),
+                        recommended: Math.round(
+                            getRecommendedPrice(totalCost)
+                        )
                     }
-                );
+                ];
 
-            }
+            })
 
+        );
+
+        return {
+            key: `${length}x${width}x${height}`,
+            length,
+            width,
+            height,
+            count,
+            fabricMeters,
+            fillerKg,
+            fillerCost,
+            ...prices
+        };
+
+    }
+
+
+    // ==========================================
+    // ПОЛУЧЕНИЕ ПАРАМЕТРОВ ПОДУШЕК
+    // ==========================================
+
+    function readPillow() {
+
+        if (document.getElementById('pillow-panel').hidden) {
+            return null;
         }
 
+        const length = readPositiveNumber('pillow-length');
+        const width = readPositiveNumber('pillow-width');
+        const height = readPositiveNumber('pillow-height');
 
-        // ==========================================
-        // КОММЕРЧЕСКОЕ ОКРУГЛЕНИЕ ЦЕНЫ
-        // ==========================================
+        const count = Number(
+            document.getElementById('pillow-quantity').value
+        );
 
-        function getRecommendedPrice(price) {
+        if (!Number.isInteger(count) || count < 1) {
 
-            const thousands = Math.floor(price / 1000);
-
-            const remainder = price % 1000;
-
-            if (remainder < 200) {
-                return thousands * 1000 - 10;
-            }
-
-            if (remainder < 700) {
-                return thousands * 1000 + 490;
-            }
-
-            return thousands * 1000 + 990;
-
-        }
-
-
-        // ==========================================
-        // ПРОВЕРКА РАЗМЕРОВ
-        // ==========================================
-
-        function readPositiveNumber(id) {
-
-            const value = Number(
-                document.getElementById(id).value
+            throw new Error(
+                'Количество подушек должно быть целым числом от 1.'
             );
 
-            if (!Number.isFinite(value) || value <= 0) {
+        }
 
-                throw new Error(
-                    'Все размеры должны быть больше нуля.'
-                );
+        return calculatePillowPrice(
+            length,
+            width,
+            height,
+            count
+        );
 
-            }
+    }
 
-            return value;
+
+    // ==========================================
+    // ОСНОВНОЙ РАСЧЕТ СТОИМОСТИ МАТРАСА
+    // ==========================================
+
+    function calculate() {
+
+        const type = document
+            .querySelector('.type-btn.active')
+            .dataset.type;
+
+        const quantity = Number(
+            document.getElementById('quantity').value
+        );
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+
+            alert(
+                'Количество матрасов должно быть целым числом от 1.'
+            );
+
+            return;
 
         }
 
+        let length, width, height;
 
-        // ==========================================
-        // ОСНОВНОЙ РАСЧЕТ СТОИМОСТИ МАТРАСА
-        // ==========================================
+        let topLength = null;
+        let bottomLength = null;
+        let depth = null;
 
-        function calculate() {
+        let foamCost, fabricMeters, sewingCost;
+        let pillow;
 
-            const type = document
-                .querySelector('.type-btn.active')
-                .dataset.type;
+        try {
 
-            const quantity = Number(
-                document.getElementById('quantity').value
-            );
-
-            if (!Number.isInteger(quantity) || quantity < 1) {
-
-                alert(
-                    'Количество матрасов должно быть целым числом от 1.'
-                );
-
-                return;
-
-            }
-
-            let length, width, height;
-
-            let topLength = null;
-            let bottomLength = null;
-            let depth = null;
-
-            let foamCost, fabricMeters, sewingCost;
-
-            try {
-
-                // Классический матрас или матрас с челкой.
-
-                if (type === 'regular' || type === 'bangs') {
-
-                    length = readPositiveNumber('length');
-                    width = readPositiveNumber('width');
-                    height = readPositiveNumber('height');
-
-                    // Расчет стоимости поролона.
-
-                    const foamVolume =
-                        length * width * height / 1000000;
-
-                    foamCost = foamVolume * 25 * 550;
-
-                    // Для матраса с челкой прибавляем
-                    // 59 см к обороту ткани.
-
-                    const girth =
-                        2 * width +
-                        2 * height +
-                        1 +
-                        (type === 'bangs' ? 59 : 0);
-
-                    // Удваиваем расход ткани,
-                    // если оборот больше 141 см.
-
-                    fabricMeters = (
-                        girth <= 141
-                            ? length + 2
-                            : 2 * (length + 2)
-                    ) / 100;
-
-                } else {
-
-                    // Матрас в форме трапеции.
-
-                    topLength = readPositiveNumber('top-length');
-
-                    bottomLength = readPositiveNumber('bottom-length');
-
-                    depth = readPositiveNumber('depth');
-
-                    height = readPositiveNumber('trap-height');
-
-                    length = Math.max(topLength, bottomLength);
-
-                    const foamVolume =
-                        length * depth * height / 1000000;
-
-                    foamCost = foamVolume * 25 * 550;
-
-                    const girth =
-                        2 * depth +
-                        2 * height +
-                        1;
-
-                    fabricMeters = (
-                        girth <= 141
-                            ? length + 2
-                            : 2 * (length + 2)
-                    ) / 100;
-
-                }
-
-            } catch (error) {
-
-                alert(error.message);
-
-                return;
-
-            }
-
-            // Округление расхода ткани вверх до 0,5 метра.
-
-            fabricMeters =
-                Math.ceil(fabricMeters / 0.5) * 0.5;
+            pillow = readPillow();
 
 
-            // ==========================================
-            // СТОИМОСТЬ ПОШИВА
-            // ==========================================
+            // Классический матрас или матрас с челкой.
 
-            if (length <= 199.9) {
+            if (!isTrapezoid(type)) {
 
-                sewingCost = 500;
+                length = readPositiveNumber('length');
+                width = readPositiveNumber('width');
+                height = readPositiveNumber('height');
 
-            } else if (length <= 299.9) {
+                const foamVolume =
+                    length * width * height / 1000000;
 
-                sewingCost = 750;
+                foamCost =
+                    foamVolume * 25 * 550;
 
-            } else if (length <= 399.9) {
+                const girth =
+                    2 * width +
+                    2 * height +
+                    1 +
+                    (hasBangs(type) ? 59 : 0);
 
-                sewingCost = 1000;
+                fabricMeters = (
+                    girth <= 141
+                        ? length + 2
+                        : 2 * (length + 2)
+                ) / 100;
 
             } else {
 
-                sewingCost = 1250;
+                // Трапеция или трапеция с челкой.
+
+                topLength = readPositiveNumber('top-length');
+                bottomLength = readPositiveNumber('bottom-length');
+                depth = readPositiveNumber('depth');
+                height = readPositiveNumber('trap-height');
+
+                // Используем большую длину трапеции.
+
+                length = Math.max(topLength, bottomLength);
+
+                const foamVolume =
+                    length * depth * height / 1000000;
+
+                foamCost =
+                    foamVolume * 25 * 550;
+
+                // Для трапеции с челкой добавляем
+                // 59 см к обороту ткани.
+
+                const girth =
+                    2 * depth +
+                    2 * height +
+                    1 +
+                    (hasBangs(type) ? 59 : 0);
+
+                fabricMeters = (
+                    girth <= 141
+                        ? length + 2
+                        : 2 * (length + 2)
+                ) / 100;
 
             }
 
-            // Доплата за трапецию.
+        } catch (error) {
 
-            if (type === 'trapezoid') {
+            alert(error.message);
+            return;
 
-                sewingCost += 250;
+        }
 
-            }
+        // Округление расхода ткани вверх до 0,5 метра.
 
-            // Доплата за матрас с челкой:
-            // 250 рублей + 100 рублей
-            // за каждые начатые 20 см.
-
-            if (type === 'bangs') {
-
-                sewingCost +=
-                    250 + Math.ceil(length / 20) * 100;
-
-            }
+        fabricMeters =
+            Math.ceil(fabricMeters / 0.5) * 0.5;
 
 
-            // ==========================================
-            // РАСЧЕТ ТРЕХ КАТЕГОРИЙ ТКАНИ
-            // ==========================================
+        // ==========================================
+        // СТОИМОСТЬ ПОШИВА МАТРАСА
+        // ==========================================
 
-            // Стандарт:
-            // (поролон + пошив + ткань 300 руб./м) × 3.
+        if (length <= 199.9) {
 
-            // Премиум:
-            // (поролон + пошив + ткань 650 руб./м) × 3.
+            sewingCost = 500;
 
-            // Искусственный мех:
-            // (поролон + пошив + ткань 700 руб./м + 500 руб.) × 4.
+        } else if (length <= 299.9) {
 
-            const priceFor = (rate, multiplier, surcharge) => {
+            sewingCost = 750;
 
-                const realCost =
-                    foamCost +
-                    sewingCost +
-                    fabricMeters * rate +
-                    surcharge;
+        } else if (length <= 399.9) {
 
-                const totalCost = realCost * multiplier;
+            sewingCost = 1000;
 
-                return {
+        } else {
 
-                    realCost: Math.round(realCost),
+            sewingCost = 1250;
 
-                    totalCost: Math.round(totalCost),
+        }
 
-                    recommended: Math.round(
-                        getRecommendedPrice(totalCost)
-                    )
+        // Доплата 250 рублей за любую трапецию,
+        // включая трапецию с челкой.
 
-                };
+        if (isTrapezoid(type)) {
 
+            sewingCost += 250;
+
+        }
+
+        // Доплата за челку:
+        // 250 рублей + 100 рублей за каждые начатые 20 см.
+
+        if (hasBangs(type)) {
+
+            sewingCost +=
+                250 + Math.ceil(length / 20) * 100;
+
+        }
+
+
+        // ==========================================
+        // РАСЧЕТ ТРЕХ КАТЕГОРИЙ ТКАНИ
+        // ==========================================
+
+        const priceFor = (rate, multiplier, surcharge) => {
+
+            const realCost =
+                foamCost +
+                sewingCost +
+                fabricMeters * rate +
+                surcharge;
+
+            const totalCost =
+                realCost * multiplier;
+
+            return {
+                realCost: Math.round(realCost),
+                totalCost: Math.round(totalCost),
+                recommended: Math.round(
+                    getRecommendedPrice(totalCost)
+                )
             };
 
-            const prices = Object.fromEntries(
+        };
 
-                FABRIC_OPTIONS.map(option => [
+        const prices = Object.fromEntries(
 
-                    option.key,
+            FABRIC_OPTIONS.map(option => [
+                option.key,
+                priceFor(
+                    FABRIC_RATES[option.key],
+                    option.multiplier,
+                    option.surcharge
+                )
+            ])
 
-                    priceFor(
-                        FABRIC_RATES[option.key],
-                        option.multiplier,
-                        option.surcharge
-                    )
+        );
 
-                ])
+        const key = isTrapezoid(type)
+            ? `${topLength}x${bottomLength}x${depth}x${height}`
+            : `${length}x${width}x${height}`;
 
-            );
+        mattresses.push({
+            key,
+            type,
+            location: selectedLocation,
+            length,
+            width,
+            height,
+            topLength,
+            bottomLength,
+            depth,
+            count: quantity,
+            fabricMeters,
+            ...prices
+        });
 
-            const key = type === 'trapezoid'
+        if (pillow) {
 
-                ? `${topLength}x${bottomLength}x${depth}x${height}`
-
-                : `${length}x${width}x${height}`;
-
-
-            // Добавляем матрас в общий заказ.
-
-            mattresses.push({
-
-                key,
-
-                type,
-
-                location: selectedLocation,
-
-                length,
-
-                width,
-
-                height,
-
-                topLength,
-
-                bottomLength,
-
-                depth,
-
-                count: quantity,
-
-                fabricMeters,
-
-                ...prices
-
-            });
-
-            updateResultDisplay();
-
-            generateTexts();
+            pillows.push(pillow);
 
         }
 
+        updateResultDisplay();
+        generateTexts();
 
-        // ==========================================
-        // ГРУППИРОВКА ОДИНАКОВЫХ МАТРАСОВ
-        // ==========================================
+    }
 
-        function groupMattresses() {
 
-            const groups = new Map();
+    // ==========================================
+    // ГРУППИРОВКА ОДИНАКОВЫХ МАТРАСОВ
+    // ==========================================
 
-            mattresses.forEach(m => {
+    function groupMattresses() {
 
-                const key =
-                    `${m.type}|${m.location}|${m.key}`;
+        const groups = new Map();
 
-                if (groups.has(key)) {
+        mattresses.forEach(m => {
 
-                    groups.get(key).count += m.count;
+            const key =
+                `${m.type}|${m.location}|${m.key}`;
 
-                } else {
+            if (groups.has(key)) {
 
-                    groups.set(key, { ...m });
+                groups.get(key).count += m.count;
 
-                }
+            } else {
 
-            });
+                groups.set(key, { ...m });
 
-            return Array.from(groups.values());
+            }
 
+        });
+
+        return Array.from(groups.values());
+
+    }
+
+
+    // ==========================================
+    // ГРУППИРОВКА ОДИНАКОВЫХ ПОДУШЕК
+    // ==========================================
+
+    function groupPillows() {
+
+        const groups = new Map();
+
+        pillows.forEach(p => {
+
+            if (groups.has(p.key)) {
+
+                groups.get(p.key).count += p.count;
+
+            } else {
+
+                groups.set(p.key, { ...p });
+
+            }
+
+        });
+
+        return Array.from(groups.values());
+
+    }
+
+
+    // ==========================================
+    // ФОРМАТИРОВАНИЕ ЦЕН
+    // ==========================================
+
+    function formatMoney(amount) {
+
+        return `${amount.toLocaleString('ru-RU')} руб.`;
+
+    }
+
+
+    // ==========================================
+    // НАЗВАНИЯ ВИДОВ МАТРАСОВ
+    // ==========================================
+
+    function mattressTypeName(type) {
+
+        if (type === 'trapezoid-bangs') {
+            return 'трапеция с челкой';
         }
 
-
-        // ==========================================
-        // ФОРМАТИРОВАНИЕ ЦЕН
-        // ==========================================
-
-        function formatMoney(amount) {
-
-            return `${amount.toLocaleString('ru-RU')} руб.`;
-
+        if (type === 'trapezoid') {
+            return 'трапеция';
         }
 
-
-        // ==========================================
-        // НАЗВАНИЯ ВИДОВ МАТРАСОВ
-        // ==========================================
-
-        function mattressTypeName(type) {
-
-            return type === 'trapezoid'
-
-                ? 'трапеция'
-
-                : type === 'bangs'
-
-                    ? 'с челкой'
-
-                    : 'классический';
-
+        if (type === 'bangs') {
+            return 'с челкой';
         }
 
+        return 'классический';
 
-        // ==========================================
-        // КАРТОЧКА СТОИМОСТИ КАТЕГОРИИ ТКАНИ
-        // ==========================================
+    }
 
-        function priceOption(option, price, count) {
 
-            return `
+    // ==========================================
+    // КАРТОЧКА СТОИМОСТИ ТКАНИ
+    // ==========================================
 
-                <div class="price-option">
+    function priceOption(option, price, count) {
 
-                    <h4>${option.title}</h4>
+        return `
+
+            <div class="price-option">
+
+                <h4>${option.title}</h4>
+
+                <p>
+                    Себестоимость:
+                    ${formatMoney(price.realCost * count)}
+                </p>
+
+                <p>
+                    После умножения (×${option.multiplier}):
+                    ${formatMoney(price.totalCost * count)}
+                </p>
+
+                <p>Рекомендуемая цена:</p>
+
+                <div class="recommended-price">
+                    ${formatMoney(price.recommended * count)}
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // ==========================================
+    // ОТОБРАЖЕНИЕ РЕЗУЛЬТАТОВ
+    // ==========================================
+
+    function updateResultDisplay() {
+
+        const resultDiv =
+            document.getElementById('result');
+
+        const groups = groupMattresses();
+
+        let html = '<h3>Результаты расчета:</h3>';
+
+        groups.forEach(m => {
+
+            const typeName =
+                mattressTypeName(m.type);
+
+            const locationName =
+                m.location === 'hallway'
+                    ? 'в прихожую'
+                    : 'на подоконник';
+
+            html += `
+
+                <div class="mattress-group">
 
                     <p>
-                        Себестоимость:
-                        ${formatMoney(price.realCost * count)}
+                        <strong>Тип матраса:</strong>
+                        ${typeName} (${locationName})
                     </p>
 
                     <p>
-                        После умножения (×${option.multiplier}):
-                        ${formatMoney(price.totalCost * count)}
+                        <strong>Размер:</strong>
+                        ${m.key.replace(/x/g, '×')} см
                     </p>
 
-                    <p>Рекомендуемая цена:</p>
+                    ${m.count > 1
+                        ? `<p>
+                            <strong>Количество:</strong>
+                            ${m.count} шт.
+                           </p>`
+                        : ''
+                    }
 
-                    <div class="recommended-price">
+                    <p class="price-note">
+                        Расход ткани:
+                        ${m.fabricMeters.toLocaleString('ru-RU')}
+                        пог. м
+                    </p>
 
-                        ${formatMoney(price.recommended * count)}
+                    <div class="price-choices">
+
+                        ${FABRIC_OPTIONS.map(option =>
+                            priceOption(
+                                option,
+                                m[option.key],
+                                m.count
+                            )
+                        ).join('')}
 
                     </div>
 
@@ -1007,84 +1290,62 @@
 
             `;
 
-        }
+        });
 
 
         // ==========================================
-        // ОТОБРАЖЕНИЕ РЕЗУЛЬТАТОВ РАСЧЕТА
+        // РЕЗУЛЬТАТЫ ПО ПОДУШКАМ
         // ==========================================
 
-        function updateResultDisplay() {
+        const pillowGroups = groupPillows();
 
-            const resultDiv =
-                document.getElementById('result');
+        if (pillowGroups.length) {
 
-            const groups = groupMattresses();
+            html += '<h3>Подушки:</h3>';
 
-            let html = '<h3>Результаты расчета:</h3>';
-
-            groups.forEach(m => {
-
-                const typeName =
-                    mattressTypeName(m.type);
-
-                const locationName =
-
-                    m.location === 'hallway'
-
-                        ? 'в прихожую'
-
-                        : 'на подоконник';
+            pillowGroups.forEach(p => {
 
                 html += `
 
                     <div class="mattress-group">
 
                         <p>
-
-                            <strong>Тип матраса:</strong>
-
-                            ${typeName} (${locationName})
-
+                            <strong>Размер подушки:</strong>
+                            ${p.key.replace(/x/g, '×')} см
                         </p>
 
                         <p>
-
-                            <strong>Размер:</strong>
-
-                            ${m.key.replace(/x/g, '×')} см
-
+                            <strong>Количество:</strong>
+                            ${p.count} шт.
                         </p>
-
-                        ${m.count > 1
-
-                            ? `<p>
-                                <strong>Количество:</strong>
-                                ${m.count} шт.
-                               </p>`
-
-                            : ''
-
-                        }
 
                         <p class="price-note">
 
-                            Расход ткани:
-                            ${m.fabricMeters.toLocaleString('ru-RU')}
+                            Расход ткани на 1 шт.:
+                            ${p.fabricMeters.toLocaleString('ru-RU')}
                             пог. м
+
+                            <br>
+
+                            Синтешар на 1 шт.:
+                            ${p.fillerKg.toFixed(2).replace('.', ',')} кг
+                            (${p.fillerCost.toFixed(2).replace('.', ',')} руб.)
+
+                            <br>
+
+                            Пошив на 1 шт.:
+                            ${formatMoney(PILLOW_SEWING_COST)}
 
                         </p>
 
                         <div class="price-choices">
 
-                            ${FABRIC_OPTIONS.map(option =>
-
+                            ${PILLOW_FABRIC_OPTIONS.map(option =>
                                 priceOption(
                                     option,
-                                    m[option.key],
-                                    m.count
+                                    p[option.key],
+                                    p.count
                                 )
-
                             ).join('')}
 
                         </div>
@@ -1095,371 +1356,369 @@
 
             });
 
-
-            // Общая стоимость нескольких матрасов.
-
-            if (
-                mattresses.length > 1 ||
-                mattresses[0].count > 1
-            ) {
-
-                const total = palette =>
-
-                    mattresses.reduce(
-
-                        (sum, m) =>
-
-                            sum +
-                            m[palette].recommended * m.count,
-
-                        0
-
-                    );
-
-                html += `
-
-                    <div class="grand-total">
-
-                        <strong>
-
-                            Итого (если все матрасы
-                            в одной категории ткани):
-
-                        </strong>
-
-                        ${FABRIC_OPTIONS.map(option => `
-
-                            <p>
-
-                                ${option.title}:
-
-                                <span class="recommended-price">
-
-                                    ${formatMoney(total(option.key))}
-
-                                </span>
-
-                            </p>
-
-                        `).join('')}
-
-                    </div>
-
-                `;
-
-            }
-
-            resultDiv.innerHTML = html;
-
-            document.getElementById('add-mattress')
-                .style.display = 'block';
-
-            document.getElementById('reset-calc')
-                .style.display = 'block';
-
-            document.getElementById('additional-panel')
-                .style.display = 'block';
-
         }
 
 
         // ==========================================
-        // ФОРМИРОВАНИЕ ТЕКСТА ДЛЯ КЛИЕНТА
+        // ОБЩАЯ СТОИМОСТЬ ЗАКАЗА
         // ==========================================
 
-        function generateTexts() {
+        if (
+            mattresses.length > 1 ||
+            mattresses[0].count > 1 ||
+            pillows.length > 0
+        ) {
 
-            const groups = groupMattresses();
+            const total = palette =>
+                [...mattresses, ...pillows].reduce(
+                    (sum, item) =>
+                        sum +
+                        item[palette].recommended * item.count,
+                    0
+                );
 
-            const priceText = groups.map(m => {
+            html += `
 
-                const dimensions = m.key.replace(/x/g, '*');
+                <div class="grand-total">
 
-                const header =
+                    <strong>
 
-                    `Матрас ${mattressTypeName(m.type)} ${dimensions}` +
+                        ${pillows.length
+                            ? 'Итого (матрасы и подушки в одной категории ткани):'
+                            : 'Итого (если все матрасы в одной категории ткани):'
+                        }
 
-                    `${m.count > 1 ? ` — ${m.count} шт.` : ''}:`;
+                    </strong>
 
-                const lines = FABRIC_OPTIONS.map(option => {
+                    ${FABRIC_OPTIONS.map(option => `
 
-                    const unitPrice =
-                        m[option.key].recommended;
+                        <p>
+                            ${option.title}:
 
-                    const total =
-                        unitPrice * m.count;
+                            <span class="recommended-price">
+                                ${formatMoney(total(option.key))}
+                            </span>
+                        </p>
 
-                    return (
+                    `).join('')}
 
-                        `${option.title}: ${formatMoney(total)}` +
+                </div>
 
-                        (m.count > 1
-
-                            ? ` (${formatMoney(unitPrice)} × ${m.count})`
-
-                            : ''
-
-                        )
-
-                    );
-
-                });
-
-                // Шапка с автоматическим указанием высоты.
-
-                return `☁️Матрас ${m.height} см в высоту:\n\n${header}\n\n${lines.join('\n')}`;
-
-            }).join('\n\n');
-
-            document.getElementById('price-text').textContent =
-                '✍️ЦЕНА:\n' + priceText;
-
-
-            // ==========================================
-            // АВТОМАТИЧЕСКИЙ РАСЧЕТ
-            // ДОПОЛНИТЕЛЬНЫХ УСЛУГ
-            // ==========================================
-
-            // Суммарная длина всех матрасов
-            // с учетом количества.
-            // Для трапеции используется большая длина.
-
-            const totalLength = groups.reduce(
-
-                (sum, m) => sum + m.length * m.count,
-
-                0
-
-            );
-
-
-            // Общее количество матрасов.
-
-            const totalQuantity = groups.reduce(
-
-                (sum, m) => sum + m.count,
-
-                0
-
-            );
-
-
-            // Множитель по суммарной длине:
-            // Менее 140 см — x1.
-            // От 140 до 240 см — x2.
-            // От 240 до 340 см — x3.
-            // От 340 до 440 см — x4.
-            // И так далее.
-            // Верхняя граница не включается.
-
-            const lengthMultiplier = Math.max(
-
-                1,
-
-                Math.floor((totalLength + 60) / 100)
-
-            );
-
-
-            // Эффект облака — 1490 руб. по длине.
-
-            const cloudPrice =
-                1490 * lengthMultiplier;
-
-
-            // Антискользящее полотно — 990 руб. по длине.
-
-            const antiSlipPrice =
-                990 * lengthMultiplier;
-
-
-            // Самоклеящаяся лента-липучка —
-            // 1490 руб. за каждый матрас.
-
-            const velcroPrice =
-                1490 * totalQuantity;
-
-
-            // Формирование текста дополнительных предложений.
-
-            const offersText = [
-
-                'Дополнительное предложение:',
-
-                '',
-
-                `☁️Эффект облака для матраса: ${cloudPrice} руб.`,
-
-                '',
-
-                '📌Антискользящее покрытие на выбор:',
-
-                `- Самоклеящаяся лента-липучка: ${velcroPrice} руб.`,
-
-                `- Антискользящее полотно: ${antiSlipPrice} руб.`,
-
-                '',
-
-
-                '(Стандарт ткань/Премиум ткань/Искусственный мех)',
-
-                '🔹Подушка декоративная 40*40: 1490/1990/2990 руб.',
-
-                '🔹Диванная подушка высотой 40 см: 2990/3490/5490 руб.',
-
-                '🔹Валик диаметр 14 см: 1990/2490/3990 руб.',
-
-                '🔹Подушка под спину высотой 45 см: 2990/3490/5490 руб.',
-
-                '',
-
-                '🤝Гарантия 1 год!'
-
-            ].join('\n');
-
-            document.getElementById('additional-offers').textContent =
-                offersText;
+            `;
 
         }
 
+        resultDiv.innerHTML = html;
 
-        // ==========================================
-        // ДОБАВЛЕНИЕ ЕЩЕ ОДНОГО МАТРАСА
-        // ==========================================
+        document.getElementById('add-mattress')
+            .style.display = 'block';
 
-        function addMattress() {
+        document.getElementById('reset-calc')
+            .style.display = 'block';
 
-            document.getElementById('quantity').value = 1;
+        document.getElementById('additional-panel')
+            .style.display = 'block';
 
-            const activeType = document
-                .querySelector('.type-btn.active')
-                .dataset.type;
-
-            document.getElementById(
-
-                activeType === 'trapezoid'
-
-                    ? 'top-length'
-
-                    : 'length'
-
-            ).focus();
-
-        }
+    }
 
 
-        // ==========================================
-        // ПОЛНЫЙ СБРОС КАЛЬКУЛЯТОРА
-        // ==========================================
+    // ==========================================
+    // ФОРМИРОВАНИЕ ТЕКСТА ДЛЯ КЛИЕНТА
+    // ==========================================
 
-        function resetCalculator() {
+    function generateTexts() {
 
-            mattresses.length = 0;
+        const groups = groupMattresses();
 
-            const defaults = {
+        const priceText = groups.map(m => {
 
-                'length': 140,
+            const dimensions =
+                m.key.replace(/x/g, '*');
 
-                'width': 50,
+            const header =
+                `Матрас ${mattressTypeName(m.type)} ${dimensions}` +
+                `${m.count > 1 ? ` — ${m.count} шт.` : ''}:`;
 
-                'height': 8,
+            const lines = FABRIC_OPTIONS.map(option => {
 
-                'top-length': 140,
+                const unitPrice =
+                    m[option.key].recommended;
 
-                'bottom-length': 150,
+                const total =
+                    unitPrice * m.count;
 
-                'depth': 45,
-
-                'trap-height': 8,
-
-                'quantity': 1,
-
-                'quick-size': ''
-
-            };
-
-            Object.entries(defaults).forEach(([id, value]) => {
-
-                document.getElementById(id).value = value;
-
-            });
-
-            document.querySelector(
-
-                '.type-btn[data-type="regular"]'
-
-            ).click();
-
-            document.querySelector(
-
-                '.location-btn[data-location="windowsill"]'
-
-            ).click();
-
-            document.getElementById('result').textContent =
-
-                'Введите параметры и нажмите "Рассчитать"';
-
-            [
-
-                'additional-panel',
-
-                'add-mattress',
-
-                'reset-calc'
-
-            ].forEach(id => {
-
-                document.getElementById(id).style.display = 'none';
-
-            });
-
-            document.getElementById('price-text').textContent = '';
-
-            document.getElementById('additional-offers').textContent = '';
-
-        }
-
-
-        // ==========================================
-        // КОПИРОВАНИЕ ТЕКСТА
-        // ==========================================
-
-        function copyToClipboard(event) {
-
-            const block = event.currentTarget;
-
-            const text = block.querySelector('div').textContent;
-
-            navigator.clipboard.writeText(text).then(() => {
-
-                const notification =
-
-                    block.querySelector('.copy-notification');
-
-                notification.style.display = 'inline';
-
-                setTimeout(() => {
-
-                    notification.style.display = 'none';
-
-                }, 2000);
-
-            }).catch(() => {
-
-                alert(
-
-                    'Не удалось скопировать текст автоматически. ' +
-
-                    'Выделите текст и скопируйте вручную.'
-
+                return (
+                    `${option.title}: ${formatMoney(total)}` +
+                    (m.count > 1
+                        ? ` (${formatMoney(unitPrice)} × ${m.count})`
+                        : ''
+                    )
                 );
 
             });
 
+            return `☁️Матрас ${m.height} см в высоту:\n\n${header}\n\n${lines.join('\n')}`;
+
+        }).join('\n\n');
+
+
+        // Текст с ценами подушек.
+
+        const pillowText = groupPillows().map(p => {
+
+            const header =
+                `Подушка ${p.key.replace(/x/g, '*')}` +
+                `${p.count > 1 ? ` — ${p.count} шт.` : ''}:`;
+
+            const lines = PILLOW_FABRIC_OPTIONS.map(option => {
+
+                const unitPrice =
+                    p[option.key].recommended;
+
+                const total =
+                    unitPrice * p.count;
+
+                return (
+                    `${option.title}: ${formatMoney(total)}` +
+                    (p.count > 1
+                        ? ` (${formatMoney(unitPrice)} × ${p.count})`
+                        : ''
+                    )
+                );
+
+            });
+
+            return header + '\n\n' + lines.join('\n');
+
+        }).join('\n\n');
+
+
+        let fullPriceText =
+            '✍️ЦЕНА:\n' + priceText;
+
+        if (pillowText) {
+
+            const totals = FABRIC_OPTIONS.map(option => {
+
+                const total = [...mattresses, ...pillows].reduce(
+                    (sum, item) =>
+                        sum +
+                        item[option.key].recommended * item.count,
+                    0
+                );
+
+                return `${option.title}: ${formatMoney(total)}`;
+
+            });
+
+            fullPriceText +=
+                '\n\n🛋️Подушки:\n\n' +
+                pillowText +
+                '\n\nИтого (матрасы и подушки в одной категории ткани):\n' +
+                totals.join('\n');
+
         }
 
-    </script>
+        document.getElementById('price-text').textContent =
+            fullPriceText;
+
+
+        // ==========================================
+        // ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ
+        // ==========================================
+
+        const totalLength = groups.reduce(
+            (sum, m) => sum + m.length * m.count,
+            0
+        );
+
+        const totalQuantity = groups.reduce(
+            (sum, m) => sum + m.count,
+            0
+        );
+
+        const lengthMultiplier = Math.max(
+            1,
+            Math.floor((totalLength + 60) / 100)
+        );
+
+        // Эффект облака — 1490 рублей по длине.
+
+        const cloudPrice =
+            1490 * lengthMultiplier;
+
+        // Антискользящее полотно — 990 рублей по длине.
+
+        const antiSlipPrice =
+            990 * lengthMultiplier;
+
+        // Липучка — 990 рублей за каждый матрас.
+
+        const velcroPrice =
+            990 * totalQuantity;
+
+        const offersText = [
+
+            'Дополнительное предложение:',
+
+            '',
+
+            `☁️Эффект облака для матраса: ${cloudPrice} руб.`,
+
+            '',
+
+            '📌Антискользящее покрытие на выбор:',
+
+            `- Самоклеящаяся лента-липучка: ${velcroPrice} руб.`,
+
+            `- Антискользящее полотно: ${antiSlipPrice} руб.`,
+
+            '',
+
+            '(Стандарт ткань/Премиум ткань/Искусственный мех)',
+
+            '🔹Подушка декоративная 40*40: 1490/1990/2990 руб.',
+
+            '🔹Диванная подушка высотой 40 см: 2990/3490/5490 руб.',
+
+            '🔹Валик диаметр 14 см: 1990/2490/3990 руб.',
+
+            '🔹Подушка под спину высотой 45 см: 2990/3490/5490 руб.',
+
+            '',
+
+            '🤝Гарантия 1 год!'
+
+        ].join('\n');
+
+        document.getElementById('additional-offers').textContent =
+            offersText;
+
+    }
+
+
+    // ==========================================
+    // ДОБАВЛЕНИЕ ЕЩЕ ОДНОГО МАТРАСА
+    // ==========================================
+
+    function addMattress() {
+
+        document.getElementById('quantity').value = 1;
+
+        document.getElementById('pillow-quantity').value = 1;
+
+        setPillowPanel(false);
+
+        const activeType = document
+            .querySelector('.type-btn.active')
+            .dataset.type;
+
+        document.getElementById(
+            isTrapezoid(activeType)
+                ? 'top-length'
+                : 'length'
+        ).focus();
+
+    }
+
+
+    // ==========================================
+    // ПОЛНЫЙ СБРОС КАЛЬКУЛЯТОРА
+    // ==========================================
+
+    function resetCalculator() {
+
+        mattresses.length = 0;
+        pillows.length = 0;
+
+        setPillowPanel(false);
+
+        const defaults = {
+
+            'length': 140,
+            'width': 50,
+            'height': 8,
+
+            'top-length': 140,
+            'bottom-length': 150,
+            'depth': 45,
+            'trap-height': 8,
+
+            'quantity': 1,
+
+            'pillow-length': 40,
+            'pillow-width': 40,
+            'pillow-height': 10,
+            'pillow-quantity': 1,
+
+            'quick-size': ''
+
+        };
+
+        Object.entries(defaults).forEach(([id, value]) => {
+            document.getElementById(id).value = value;
+        });
+
+        document.querySelector(
+            '.type-btn[data-type="regular"]'
+        ).click();
+
+        document.querySelector(
+            '.location-btn[data-location="windowsill"]'
+        ).click();
+
+        document.getElementById('result').textContent =
+            'Введите параметры и нажмите "Рассчитать"';
+
+        [
+            'additional-panel',
+            'add-mattress',
+            'reset-calc'
+        ].forEach(id => {
+            document.getElementById(id).style.display = 'none';
+        });
+
+        document.getElementById('price-text').textContent = '';
+
+        document.getElementById('additional-offers').textContent = '';
+
+    }
+
+
+    // ==========================================
+    // КОПИРОВАНИЕ ТЕКСТА
+    // ==========================================
+
+    function copyToClipboard(event) {
+
+        const block = event.currentTarget;
+
+        const text =
+            block.querySelector('div').textContent;
+
+        navigator.clipboard.writeText(text).then(() => {
+
+            const notification =
+                block.querySelector('.copy-notification');
+
+            notification.style.display = 'inline';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+
+        }).catch(() => {
+
+            alert(
+                'Не удалось скопировать текст автоматически. ' +
+                'Выделите текст и скопируйте вручную.'
+            );
+
+        });
+
+    }
+
+</script>
 
 </body>
 </html>
